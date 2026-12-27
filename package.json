@@ -1,0 +1,1 @@
+{"name":"childgrowth","private":true,"type":"module","scripts":{"dev":"vite","build":"vite build"},"dependencies":{"bcryptjs":"^3.0.3","express":"^5.3.0","jsonwebtoken":"^9.0.3","jspdf":"^4.2.1","mongoose":"^9.13.6","react":"^19.3.1","react-dom":"^19.3.1","recharts":"^2.15.4"},"devDependencies":{"vite":"^8.4.6"}}
