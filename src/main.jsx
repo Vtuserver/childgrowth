@@ -1,6 +1,7 @@
 import {useState,useEffect} from 'react';import {createRoot} from 'react-dom/client';
 import {LineChart,Line,XAxis,YAxis,Tooltip,ResponsiveContainer} from 'recharts';
 import {jsPDF} from 'jspdf';import {ref,val} from './who.js';import './app.css';
+import { Analytics } from '@vercel/analytics/react';
 const store=()=>localStorage.token?localStorage:sessionStorage;
 async function api(path,method='GET',body){const r=await fetch('/api/'+path,{method,headers:{'Content-Type':'application/json',Authorization:'Bearer '+store().token},body:body&&JSON.stringify(body)});
  const d=await r.json().catch(()=>({error:'Server error'}));if(!r.ok)throw Error(d.error);return d}
@@ -46,4 +47,5 @@ function App(){const[on,setOn]=useState(!!store().token),[kids,setKids]=useState
  <h2>Edit profile</h2><Form fields={childFields} init={{...c,dateOfBirth:day(c.dateOfBirth)}} button="Save profile" onSave={async v=>{await api('children/'+c._id,'PUT',v);await load()}}/>
  <button className="alt" onClick={async()=>{if(confirm('Delete this child and all records?')){await api('children/'+c._id,'DELETE');setSel();load()}}}>Delete child</button></div>}
  </main>}
-createRoot(document.getElementById('root')).render(<App/>);
+// createRoot(document.getElementById('root')).render(<App/>)//
+createRoot(document.getElementById('root')).render(<><App/><Analytics/></>);
